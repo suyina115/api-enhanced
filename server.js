@@ -66,10 +66,15 @@ async function initUpstream() {
 }
 
 // 直接请求本地上游服务（内部接口用，绕过代理层）
+// 上游 serveNcmApi 对所有 GET 做了 apicache('2 minutes')，会让 /login/qr/key
+// 返回同一个 unikey、/login/qr/check 一直返回缓存的「等待扫码」，
+// 从而拿不到 803 授权成功。加随机参数绕过该缓存。
 function upstreamGet(apiPath) {
+  const sep = apiPath.includes('?') ? '&' : '?'
+  const realPath = apiPath + sep + '_t=' + Date.now() + Math.random().toString(36).slice(2, 7)
   return new Promise((resolve, reject) => {
     const req = http.get(
-      { host: '127.0.0.1', port: INNER_PORT, path: apiPath, timeout: 25000 },
+      { host: '127.0.0.1', port: INNER_PORT, path: realPath, timeout: 25000 },
       (res) => {
         const chunks = []
         res.on('data', (d) => chunks.push(d))
