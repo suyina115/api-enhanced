@@ -12,6 +12,10 @@ services:
         value: 0.0.0.0
       - key: PORT
         value: 10000
-      # 在 Render 控制台填入自己的网易云 Cookie（用于会员/VIP 音质），不要提交到仓库
+      # 可选：部署后访问 /ncm-login 用网易云 App 扫码即可自动获取会员凭据，
+      # 无需手工复制 Cookie。若设置此项，扫码页需带 ?token=<该值>。
+      - key: LOGIN_TOKEN
+        sync: false
+      # 可选：也可以直接填自己的网易云 Cookie（至少含 MUSIC_U），优先级低于扫码登录
       - key: NCM_COOKIE
         sync: false
