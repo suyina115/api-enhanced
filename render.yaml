@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: zhiban-ncm-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      # 在 Render 控制台填入自己的网易云 Cookie（用于会员/VIP 音质），不要提交到仓库
+      - key: NCM_COOKIE
+        sync: false
